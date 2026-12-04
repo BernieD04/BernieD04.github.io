@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EEG-Based Motor Impairment Decoding | Bernard Dohrn</title>
+<title>EEG-Based Motor Impairment and Task Demand Decoding | Bernard Dohrn</title>
 <meta name="description" content="Classifying stroke survivors against controls, and task effort level, from sensorimotor EEG. Five feature sets, two classifiers, 21 subjects.">
 
 <!-- Applied before first paint so a saved light theme never flashes dark. -->
@@ -39,27 +39,28 @@
   <article class="project">
     <p class="project__back"><a href="index.html#work">All work</a></p>
 
-    <h1 class="project__title">EEG-Based Motor Impairment Decoding</h1>
+    <h1 class="project__title">EEG-Based Motor Impairment and Task Demand Decoding</h1>
 
     <p class="project__meta">
         <span class="project__meta-item">Jan - May 2026</span>
         <span class="project__meta-item">NE 412, Neural Signal Analysis</span>
-        <span class="project__meta-item">Eight-author project</span>
+        <span class="project__meta-item">Eight-person team project</span>
       </p>
 
-    <p class="project__lede">Stroke recovery is scored by hand, by a trained clinician, on a subjective scale. This project
-      tested how far EEG from sensorimotor cortex gets toward doing that objectively.</p>
+    <p class="project__lede">Trained clinicians score stroke recovery on a subjective scale. This project tested how well
+      EEG from sensorimotor cortex can measure motor impairment objectively, and whether it
+      can distinguish two levels of task demand.</p>
 
     <div class="prose">
       <p>The Fugl-Meyer Assessment is the standard measure of upper-limb motor function after a stroke.
         It is also subjective, takes a trained clinician to administer, and cannot be run
-        continuously or outside a clinic. An EEG-derived measure tracking the same thing would
-        remove all three constraints, which is the motivation for looking for one.</p>
+        continuously or outside a clinic. An EEG-derived measure of the same function would
+        address all three limitations.</p>
 
 
       <h2>Data and tasks</h2>
 
-      <p>EEG from 21 subjects, 14 stroke survivors and 7 healthy controls, recorded in Yuan Yang's lab
+      <p>EEG from 21 subjects, 14 stroke survivors and 7 healthy controls, recorded in Dr. Yuan Yang's lab
         at Illinois. Subjects held shoulder abduction at two effort levels, 20% and 40% of
         maximum voluntary contraction. That gave two classification questions: stroke against
         control, and low effort against high effort.</p>
@@ -76,8 +77,8 @@
 
       <ul>
         <li><strong>Power spectral density</strong>, by Welch's method, over low beta
-          (13 to 20 Hz) and high beta (20 to 30 Hz). Local activity.</li>
-        <li><strong>Coherence</strong> between channel pairs. Network-level
+          (13 to 20 Hz) and high beta (20 to 30 Hz), a measure of local activity.</li>
+        <li><strong>Coherence</strong> between channel pairs, a measure of network-level
           synchronization.</li>
         <li><strong>Imaginary coherence</strong>, which keeps only the time-lagged part
           and so discards the zero-lag coupling that volume conduction produces rather
@@ -86,10 +87,10 @@
       </ul>
 
       <p>These were combined into five feature sets, from PSD alone up to everything at once, and each
-        set was run through both a logistic regression and a random forest. The aim was not to
-        identify a single best model but to determine which feature types carry the signal.</p>
+        set was run through both a logistic regression and a random forest to determine which
+        feature types carry the signal.</p>
 
-      <h2>Guarding against leakage</h2>
+      <h2>Preventing data leakage</h2>
 
       <p>With 21 subjects and many epochs each, splitting epochs at random would place the same subject
         in both the training and test sets, producing an accuracy that largely reflects
@@ -136,14 +137,14 @@
 
       <h2>What the feature sets showed</h2>
 
-      <p>The more informative result is the shape of the table rather than the best single number.
-        Adding coherence and then imaginary coherence made things consistently worse, with the
-        random forest falling from 0.665 on PSD alone to 0.615 and then 0.575. Adding phase
-        lag instead pushed it up to 0.695.</p>
+      <p>The pattern across feature sets is more informative than the best single score.
+        Adding coherence and then imaginary coherence lowered accuracy, with the random forest
+        falling from 0.665 on PSD alone to 0.615 and then 0.575. Adding phase lag instead raised
+        it to 0.695.</p>
 
       <p>Adding features did not improve performance. Each connectivity measure adds a pair for every
-        channel combination, and against 21 subjects that added dimensionality produces
-        overfitting faster than signal. Phase lag held up where coherence did not, plausibly
+        channel combination, and with 21 subjects that added dimensionality leads to
+        overfitting. Phase lag held up where coherence did not, plausibly
         because discounting zero-lag coupling removes much of what volume conduction
         contributes, leaving fewer and less redundant features.</p>
 
@@ -153,29 +154,27 @@
         stroke-versus-control split and the logistic regression edging ahead on the subtler
         effort task.</p>
 
-      <h2>Honest read</h2>
+      <h2>Interpretation</h2>
 
-      <p>An AUC of 0.59 is above chance, but not by much, and the error bars across folds are wide
-        enough to reflect real inter-subject variability. With 14 stroke survivors and 7
-        controls, a group-level model is being asked to generalize across people whose
-        post-stroke reorganization differs individually. The result supports EEG carrying
-        usable information about motor impairment; it does not support a clinical tool.</p>
+      <p>An AUC of 0.59 is only slightly above chance, and the error bars across folds are wide enough
+        to reflect real inter-subject variability. With 14 stroke survivors and 7 controls, a
+        group-level model has to generalize across people whose post-stroke reorganization
+        differs individually. The result supports the claim that EEG carries usable information
+        about motor impairment, but it does not support use as a clinical tool.</p>
 
       <h2>What I would do differently</h2>
 
-      <p>The sweep was the right structure. Running five feature sets through two models answers
-        which feature types carry signal, which a single tuned model does not. What I would
-        change is its direction. Every step added features to a set already large relative to
-        21 subjects, so the experiment could only ever discover that more features hurt.
-        Starting from PSD and testing dimensionality reduction, or a fixed feature budget with
-        selection performed inside each fold, would ask the same question without spending the
-        sample size to answer it.</p>
+      <p>Running five feature sets through two models showed which feature types carry signal, which a
+        single tuned model would not have shown. I would change the direction of the sweep.
+        Every step added features to a set already large relative to 21 subjects. Starting
+        from PSD and testing dimensionality reduction, or using a fixed feature budget with
+        selection performed inside each fold, would test the same question with fewer features.</p>
 
-      <p>The effort task needs a different design more than a different model. 20% and 40% of maximum
+      <p>The effort task needs a new experimental design more than a new model. 20% and 40% of maximum
         voluntary contraction are close together, and near-chance accuracy across every
         feature set is as consistent with the two conditions not separating at the scalp as it
-        is with a modeling failure. A wider separation would establish whether there is
-        anything there to decode.</p>
+        is with a modeling failure. A wider separation between effort levels would show whether
+        the conditions can be decoded.</p>
 
     </div>
 

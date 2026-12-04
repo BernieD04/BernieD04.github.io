@@ -47,23 +47,23 @@
         <span class="project__meta-item">Three-person project</span>
       </p>
 
-    <p class="project__lede">EEG has millisecond timing but only a coarse, ill-posed account of where activity comes from.
-      fMRI answers that directly, at the cost of a scanner. This project asked whether a model
-      could learn the map between them.</p>
+    <p class="project__lede">EEG has millisecond timing but poor spatial localization, while fMRI localizes activity
+      directly but requires a scanner. This project tested whether a model could predict fMRI
+      activation maps from EEG.</p>
 
     <div class="prose">
-      <p>EEG is cheap, portable, and fast enough to follow activity millisecond by millisecond.
+      <p>EEG is inexpensive and portable, and it resolves activity on a millisecond timescale.
         Recovering where that activity came from is possible, through source localization and
         dipole fitting, but the inverse problem is underdetermined: many source configurations
         explain the same scalp recording equally well, so the estimate stays coarse and
-        degrades for deep sources. fMRI answers the spatial question directly, to the
-        millimeter, at the cost of a scanner that is expensive, immobile, and slow.</p>
+        degrades for deep sources. fMRI measures location directly with millimeter resolution,
+        but the scanner is expensive, immobile, and slow.</p>
 
       <p>Source localization also solves for current sources, which is not the same quantity as a BOLD
         activation map. This project approached the mapping directly rather than through the
         biophysics: given EEG, predict the fMRI activation map that was recorded alongside it.</p>
 
-      <p>A three-person project with Jack Dohrn and John Parquette. I designed and built the
+      <p>This was a three-person project with Jack Dohrn and John Parquette. I designed and built the
         cross-modal transformer, the third of the three architectures below. Jack built the
         preprocessing pipeline and the two EEGNet decoders.</p>
 
@@ -76,14 +76,13 @@
         time, around 460 per run.</p>
 
       <p>Epochs run from 0 to 3 seconds after task onset, and each one is stacked into a five-lag
-        representation spaced two seconds apart. That spacing is not arbitrary: the
-        hemodynamic response peaks around five to six seconds after the electrical event, so
-        the lags sample its rising phase and peak rather than only the instant the task began.
-        That alignment is what makes the mapping tractable.</p>
+        representation spaced two seconds apart. The hemodynamic response peaks around five to
+        six seconds after the electrical event, so the lags sample its rising phase and peak
+        rather than only task onset.</p>
 
       <p>Prediction targets came from a GLM fitted per run, using differential contrasts (right hand
-        minus left hand) so the target isolated lateralized motor cortex rather than
-        everything the brain does during a task. We split by subject, 13 for training and 2
+        minus left hand) so the target isolated lateralized motor cortex rather than all
+        task-related activity. We split by subject, 13 for training and 2
         each for validation and test, so no subject's data appeared on both sides of the
         split.</p>
 
@@ -98,32 +97,30 @@
       <p>EEGNet is a compact CNN built for EEG: a temporal convolution that learns frequency-band
         filters, then a depthwise spatial convolution that learns useful electrode
         combinations. We used it as an encoder and mapped its output straight to voxel values
-        with an MLP. That decoder treats the brain as a flat list and predicts each voxel
-        independently, which is fast but throws away the fact that an fMRI volume is
-        three-dimensional.</p>
+        with an MLP. That decoder predicts each voxel independently, which is fast but ignores
+        the three-dimensional structure of the fMRI volume.</p>
 
       <h3>EEGNet and a U-Net decoder</h3>
 
-      <p>Same encoder, different decoder. The U-Net upsamples back to the full 79 x 95 x 79 volume, so
+      <p>This model uses the same encoder with a U-Net decoder, which upsamples back to the full 79 x 95 x 79 volume, so
         neighboring voxels are predicted together rather than in isolation.</p>
 
       <h3>Transformer with cross-modal attention</h3>
 
-      <p>EEG is already a set of sequences, and the third model treats it as one. Frequency bands
+      <p>The third model treats EEG as a set of sequences. Frequency bands
         become tokens carrying positional and channel embeddings, and each voxel's MNI
         coordinate is encoded separately. Cross-attention layers then use the voxel embeddings
         as queries and the EEG tokens as keys and values, so the model learns which EEG
         features predict activation at a particular location instead of learning one fixed
         mapping for the whole brain.</p>
 
-      <p>6.4 million parameters, four encoder and four decoder layers, 1,890 tokens per sample, trained
-        with Adam. The loss is a composite of weighted MSE, a Pearson correlation term, and a
-        variance-matching penalty.</p>
+      <p>The model has 6.4 million parameters, four encoder and four decoder layers, and 1,890 tokens
+        per sample, and it was trained with Adam. The loss is a composite of weighted MSE, a
+        Pearson correlation term, and a variance-matching penalty.</p>
 
-      <p>The last two terms address a specific failure. MSE alone rewards predicting the mean, which is
-        what the MLP decoder did, so the correlation and variance terms penalize a flat
-        prediction. The failure mode was visible in the earlier models before this one was
-        trained, and the loss was designed against it.</p>
+      <p>The last two terms address mean collapse. MSE alone rewards predicting the mean, which is what
+        the MLP decoder did, so the correlation and variance terms penalize a flat prediction.
+        This failure was visible in the earlier models before the transformer was trained.</p>
 
       <h2>Results</h2>
 
@@ -148,10 +145,9 @@
       <p>All three have negative R&sup2;, so none outperforms predicting the mean volume. They differ
         in what the predictions look like.</p>
 
-      <p>The MLP's failure has a specific name: mean collapse. Rather than responding to its EEG input
-        it learned to emit an average volume, which lowers MSE without predicting anything.
-        The maps show it clearly: the predicted row is a bare anatomical brain carrying a few
-        stray voxels.</p>
+      <p>The MLP showed mean collapse. Rather than responding to its EEG input, it learned to output an
+        average volume, which lowers MSE without predicting activation. In the maps, the
+        predicted row is a bare anatomical brain with a few stray voxels.</p>
 
       <figure>
         <a class="plate" href="images/eeg-fmri-mlp-activation.jpg">
@@ -159,15 +155,15 @@
                alt="Two rows of seven axial brain slices on an anatomical underlay. The top row, true fMRI activation, is densely covered with orange and blue clusters. The bottom row, the MLP's prediction, is almost entirely bare, carrying only two or three small specks of activation across all seven slices.">
         </a>
         <figcaption>True activation (top) against the MLP's prediction (bottom), subject
-          16 run 1, left hand execution, thresholded at |t| &gt; 2. Mean collapse made visible: the output barely differs from an empty volume. Select any figure for
+          16 run 1, left hand execution, thresholded at |t| &gt; 2. The output barely differs from an empty volume, consistent with mean collapse. Select any figure for
           the full-size version.</figcaption>
       </figure>
 
       <p>The U-Net's spatial decoder does produce structure. It places smooth, distinct clusters
         instead of a blank volume, which is the benefit of predicting neighboring voxels
         together. They are far sparser than the true activation and do not align with it, and
-        its correlation was the lowest of the three: sufficient capacity to generate plausible
-        maps, insufficient data to place them correctly.</p>
+        its correlation was the lowest of the three. The decoder could generate plausible maps,
+        but the training data was not sufficient to place them correctly.</p>
 
       <figure>
         <a class="plate" href="images/eeg-fmri-unet-activation.jpg">
@@ -175,8 +171,8 @@
                alt="The same seven axial slices and the same densely activated true row. The bottom row, the U-Net's prediction, shows roughly six isolated smooth blobs across the seven slices, far sparser than the true maps and in different locations.">
         </a>
         <figcaption>The same subject and threshold with the U-Net decoder. The predictions
-          have structure but sit in the wrong places, which a correlation of 0.00256
-          reflects.</figcaption>
+          have structure but appear in the wrong locations, consistent with a correlation of
+          0.00256.</figcaption>
       </figure>
 
       <p>The transformer reached the highest correlation of the three, and an SSIM of 0.443 against the
@@ -188,9 +184,8 @@
                alt="Two rows of seven axial brain slices on a black background. The top row is true fMRI activation, the bottom row is the transformer's prediction. Predicted activation falls in broadly the same regions but appears as smoother, larger blobs, and the empty end slices stay empty in both rows.">
         </a>
         <figcaption>True activation (top) against the transformer's prediction (bottom).
-          The model puts activation in broadly the right places and smooths away the finer
-          structure, which is what a correlation of 0.291 alongside a negative R&sup2;
-          looks like.</figcaption>
+          The model places activation in broadly the right regions and smooths away the finer
+          structure, consistent with a correlation of 0.291 and a negative R&sup2;.</figcaption>
       </figure>
 
       <p>One caveat applies to reading the three figures side by side. The MLP and U-Net panels are the
@@ -198,14 +193,15 @@
         transformer panel is a cross-validation fold thresholded at |t| &gt; 0.5 without one.
         They show the character of each model's output, not a like-for-like comparison.</p>
 
-      <h2>Why the numbers land where they do</h2>
+      <h2>Factors limiting performance</h2>
 
-      <p>Primarily data, and partly a choice about prediction targets. E2fNet, the closest published
+      <p>The main limitation was the amount of training data, which followed partly from the choice of
+        prediction targets. E2fNet, the closest published
         comparison, trained on 14,688 paired samples by predicting raw BOLD one sample per TR.
         We fitted a GLM across trials to get t-statistic contrast maps instead. Those are
         cleaner targets, but they collapse many volumes into a single training example, so 13
         training subjects across three runs and six conditions yields far fewer pairs than a
-        per-TR scheme would. That choice of target cost most of the available sample count.</p>
+        per-TR scheme would.</p>
 
       <p>E2fNet also worked from resting state. Six motor conditions add trial-to-trial variability,
         and motor execution and imagery produce less stereotyped responses than rest, so the
@@ -220,17 +216,18 @@
 
       <h2>What I would do differently</h2>
 
-      <p>The prediction target, first. Fitting a GLM per run gives clean t-statistic maps, but it
-        collapses hundreds of volumes into a single training example, and at 13 training
-        subjects that is the binding constraint on everything downstream. E2fNet's per-TR
+      <p>I would change the prediction target first. Fitting a GLM per run gives clean t-statistic maps,
+        but it collapses hundreds of volumes into a single training example, which severely
+        limits the training data available from 13 subjects. E2fNet's per-TR
         targets are noisier and there are far more of them. Given the same dataset again I
         would train against raw BOLD per TR and keep the contrast maps as an evaluation
         target rather than a training one.</p>
 
-      <p>Two smaller ones. Rest epochs were labeled as zero activation, which is wrong as physiology
-        and avoidable by either excluding them or modeling rest explicitly. And six epochs on
-        a laptop GPU is not enough to say the transformer had converged, so the comparison
-        between the three architectures is weaker than the table makes it look.</p>
+      <p>I would also make two smaller changes. Rest epochs were labeled as zero activation, which is
+        physiologically wrong and could be avoided by excluding them or modeling rest
+        explicitly. Six epochs on a laptop GPU is also not enough to show that the transformer
+        had converged, so the comparison between the three architectures is weaker than the
+        table suggests.</p>
 
       <h2>References</h2>
 
@@ -249,13 +246,13 @@
   </article>
 
   <nav class="pager" aria-label="Other projects">
-        <a class="pager__link" href="software-rasterizer.html">
+        <a class="pager__link" href="cslim-imaging.html">
           <span class="pager__dir">Newer project</span>
-          <span class="pager__title">Software Rasterizer in C++</span>
+          <span class="pager__title">Quantitative Phase Imaging of the Developing Mouse Brain</span>
         </a>
         <a class="pager__link pager__link--older" href="motor-impairment-decoding.html">
           <span class="pager__dir">Older project</span>
-          <span class="pager__title">EEG-Based Motor Impairment Decoding</span>
+          <span class="pager__title">EEG-Based Motor Impairment and Task Demand Decoding</span>
         </a>
   </nav>
 </main>

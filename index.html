@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bernard Dohrn</title>
-<meta name="description" content="Neural engineering at the University of Illinois. Work on EMG and EEG decoding, analog front-end design, hands-free interaction, and computer graphics.">
+<meta name="description" content="Neural engineering at the University of Illinois. Work on EMG and EEG decoding, biopotential acquisition hardware, hands-free interaction, and computer graphics.">
 
 <!-- Applied before first paint so a saved light theme never flashes dark. -->
 <script>
@@ -39,16 +39,15 @@
       </nav>
     </div>
 
-    <p class="intro__lede">I'm a neural engineering student at the University of Illinois, part of the program's
-      inaugural class and graduating in 2027, with a minor in computer science. My work spans
-      the process of turning biological signals into useful information, from building the
-      systems that record them to developing the software and machine learning models that
-      interpret them.</p>
+    <p class="intro__lede">I am a neural engineering student at the University of Illinois, part of the program's
+      inaugural class and graduating in 2027, with a minor in computer science. I build
+      systems that record biological signals and develop software and machine learning
+      models to interpret them.</p>
     <p class="intro__lede">My work has focused on brain-computer interfaces and neurotechnology, including decoding
       brain and muscle signals, predicting brain activity from electrical recordings, and
       building real-time systems that let people interact with computers without using their
-      hands. Most of my work is in software, but I enjoy working across the whole process of
-      turning a biological signal into something a computer can understand and act on.</p>
+      hands. Alongside software and signal processing, I do bench work, including stem cell
+      culture and microscopy.</p>
   </section>
 
   <section id="work" class="work" aria-labelledby="work-heading">
@@ -62,10 +61,10 @@
       </div>
       <div class="entry__body">
         <h3 class="entry__title"><a href="emg-hand-pose.html">EMG Hand Pose Estimation</a></h3>
-        <p>A device that reads hand pose from forearm EMG. A webcam running hand tracking labels the EMG
-          as it records, so the training data needs no manual annotation. I am designing the
-          analog front end myself.</p>
-        <p class="entry__stack">Python<span aria-hidden="true"> · </span>MediaPipe<span aria-hidden="true"> · </span>Arduino<span aria-hidden="true"> · </span>Signal processing<span aria-hidden="true"> · </span>Analog circuit design</p>
+        <p>A forearm EMG device that estimates hand pose, aimed at prosthetic control and brain-computer
+          interfaces. A webcam running hand tracking labels the EMG as it records, and the current
+          model regresses continuous hand closure in real time.</p>
+        <p class="entry__stack">Python<span aria-hidden="true"> · </span>MediaPipe<span aria-hidden="true"> · </span>Arduino<span aria-hidden="true"> · </span>ADS1299<span aria-hidden="true"> · </span>Signal processing</p>
         <p class="entry__links"><a href="emg-hand-pose.html">Full write-up</a></p>
       </div>
     </article>
@@ -73,15 +72,31 @@
     <article class="entry entry--active">
       <div class="entry__rail">
         <p class="entry__dates">2026 - present</p>
-        <p class="entry__context">Cellular Neuroscience Imaging Lab</p>
+        <p class="entry__context">Cellular Neuroscience and Imaging Laboratory</p>
         <p class="entry__status"><span class="entry__status-mark" aria-hidden="true"></span>Active</p>
       </div>
       <div class="entry__body">
         <h3 class="entry__title"><a href="neuron-culture-mea.html">Stem Cell Derived Neurons on an HD-MEA</a></h3>
-        <p>Culturing neurons from stem cells and recording their activity on a high-density microelectrode
-          array. This one is just beginning.</p>
+        <p>I assist with culturing stem cell derived neurons for a high-density microelectrode array
+          (HD-MEA) project and build its data acquisition and analysis workflow. The project is at
+          an early stage.</p>
         <p class="entry__stack">Cell culture<span aria-hidden="true"> · </span>Stem cell differentiation<span aria-hidden="true"> · </span>HD-MEA<span aria-hidden="true"> · </span>Electrophysiology</p>
         <p class="entry__links"><a href="neuron-culture-mea.html">Full write-up</a></p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="entry__rail">
+        <p class="entry__dates">Fall 2026</p>
+        <p class="entry__context">NE 431, Neural Tissue Engineering Lab</p>
+      </div>
+      <div class="entry__body">
+        <h3 class="entry__title"><a href="ne431-neural-culture.html">Neurons and 3D Spheroids from Human Stem Cells</a></h3>
+        <p>In this wet lab course I work in a three-person lab group and have trained in human pluripotent stem cell
+          culture, directed neural differentiation, 3D neuronal spheroid culture, and
+          immunofluorescence microscopy. The course is ongoing.</p>
+        <p class="entry__stack">hPSC culture<span aria-hidden="true"> · </span>Directed neural differentiation<span aria-hidden="true"> · </span>3D neuronal spheroids<span aria-hidden="true"> · </span>Immunofluorescence<span aria-hidden="true"> · </span>Aseptic technique</p>
+        <p class="entry__links"><a href="ne431-neural-culture.html">Full write-up</a></p>
       </div>
     </article>
 
@@ -101,13 +116,29 @@
 
     <article class="entry">
       <div class="entry__rail">
+        <p class="entry__dates">Aug 2025 - Jul 2026</p>
+        <p class="entry__context">Cellular Neuroscience and Imaging Laboratory</p>
+      </div>
+      <div class="entry__body">
+        <h3 class="entry__title"><a href="cslim-imaging.html">Quantitative Phase Imaging of the Developing Mouse Brain</a></h3>
+        <p>I acquired, processed, and analyzed computational spatial light interference microscopy
+          (cSLIM) images of embryonic mouse brain tissue without staining, and ran the lab's
+          deep-learning Cellpose segmentation pipeline over them for automated cell detection and
+          morphological measurement.</p>
+        <p class="entry__stack">cSLIM<span aria-hidden="true"> · </span>Quantitative phase imaging<span aria-hidden="true"> · </span>Cellpose<span aria-hidden="true"> · </span>Image segmentation<span aria-hidden="true"> · </span>Python</p>
+        <p class="entry__links"><a href="cslim-imaging.html">Full write-up</a></p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="entry__rail">
         <p class="entry__dates">Jan - May 2026</p>
         <p class="entry__context">NE 422, Neural Imaging</p>
       </div>
       <div class="entry__body">
         <h3 class="entry__title"><a href="eeg-fmri-reconstruction.html">Cross-Modal Brain Signal Reconstruction</a></h3>
-        <p>EEG has millisecond timing but only a coarse, ill-posed account of where activity comes from.
-          Three architectures for predicting fMRI activation maps from EEG alone, including a
+        <p>EEG has millisecond timing but poor spatial localization. This project compared three
+          architectures for predicting fMRI activation maps from EEG alone, including a
           transformer with cross-modal attention.</p>
         <p class="entry__stack">PyTorch<span aria-hidden="true"> · </span>MNE-Python<span aria-hidden="true"> · </span>Nilearn<span aria-hidden="true"> · </span>EEGNet<span aria-hidden="true"> · </span>U-Net<span aria-hidden="true"> · </span>Transformers</p>
         <p class="entry__links"><a href="eeg-fmri-reconstruction.html">Full write-up</a></p>
@@ -120,9 +151,10 @@
         <p class="entry__context">NE 412, Neural Signal Analysis</p>
       </div>
       <div class="entry__body">
-        <h3 class="entry__title"><a href="motor-impairment-decoding.html">EEG-Based Motor Impairment Decoding</a></h3>
-        <p>Stroke recovery is scored by hand, by a clinician, on a subjective scale. This project tested
-          how far EEG from sensorimotor cortex gets toward doing that objectively.</p>
+        <h3 class="entry__title"><a href="motor-impairment-decoding.html">EEG-Based Motor Impairment and Task Demand Decoding</a></h3>
+        <p>Trained clinicians score stroke recovery on a subjective scale. This project tested how well
+          EEG from sensorimotor cortex can measure motor impairment objectively, and whether it
+          can distinguish two levels of task demand.</p>
         <p class="entry__stack">scikit-learn<span aria-hidden="true"> · </span>MNE-Python<span aria-hidden="true"> · </span>Logistic regression<span aria-hidden="true"> · </span>Random forest<span aria-hidden="true"> · </span>Feature engineering</p>
         <p class="entry__links"><a href="motor-impairment-decoding.html">Full write-up</a></p>
       </div>
@@ -131,14 +163,13 @@
     <article class="entry">
       <div class="entry__rail">
         <p class="entry__dates">Nov 2025</p>
-        <p class="entry__context">Neurohack</p>
+        <p class="entry__context">NeuroHack Fall 2025</p>
         <p class="entry__note">Second place</p>
       </div>
       <div class="entry__body">
         <h3 class="entry__title"><a href="openinteraction.html">OpenInteraction</a></h3>
-        <p>A way to drive a desktop computer with no hands, using eye tracking, head pose, and blink
-          detection off a single webcam. It is open source, which the commercial alternatives
-          are not.</p>
+        <p>A hands-free desktop control system that uses eye tracking, head pose, and blink detection
+          from a single webcam. It is open source, unlike the commercial alternatives.</p>
         <p class="entry__stack">Python<span aria-hidden="true"> · </span>OpenCV<span aria-hidden="true"> · </span>MediaPipe<span aria-hidden="true"> · </span>EyeTrax<span aria-hidden="true"> · </span>PyQt5<span aria-hidden="true"> · </span>Tkinter</p>
         <p class="entry__links"><a href="openinteraction.html">Full write-up</a></p>
       </div>
@@ -151,8 +182,8 @@
       </div>
       <div class="entry__body">
         <h3 class="entry__title"><a href="neurotech-interface-software.html">EEG and EMG Neural Interface Software</a></h3>
-        <p>A year on the Neurotech Club's neural-controlled assistive device, split between the EMG and
-          EEG decoding and the actuator.</p>
+        <p>I spent a year on the software team for Universum, the Neurotech Club's neural-controlled
+          assistive device, working on the EMG and EEG decoding and on the actuator.</p>
         <p class="entry__stack">PyTorch<span aria-hidden="true"> · </span>Signal preprocessing<span aria-hidden="true"> · </span>Neural decoding<span aria-hidden="true"> · </span>Actuator design</p>
         <p class="entry__links"><a href="neurotech-interface-software.html">Full write-up</a></p>
       </div>
@@ -168,18 +199,35 @@
         <div class="about__content">
           <p class="about__lead">BS Neural Engineering, University of Illinois at Urbana-Champaign, inaugural class, graduating
             May 2027. Minor in Computer Science. GPA 4.0.</p>
-          <p class="about__aside">Chancellor's Scholar. Dean's List.</p>
+          <p class="about__aside">Chancellor's Scholar, 2023 to present. Dean's List, all semesters. Outstanding Senior
+            Award, Campus Honors Program, 2026. ISUR Scholar, 2026. Second place, NeuroHack, November 2025.</p>
         </div>
       </div>
 
       <div class="about__row">
         <h3 class="about__label">Experience</h3>
         <div class="about__content">
-          <p class="about__lead">Research assistant at the UIUC Cellular Neuroscience Imaging Lab since August 2025, acquiring
-            and analyzing computational spatial light interference microscopy (cSLIM) images and
-            running Cellpose segmentation over them for cell detection and morphological
-            measurement across ongoing lab experiments.</p>
-          <p class="about__aside">Research assistant at Bayer over summer 2025, collecting and analyzing field trial data.</p>
+          <p class="about__lead">Undergraduate research assistant at the UIUC Cellular Neuroscience and Imaging Laboratory
+            since August 2025, under Dr. Catherine Best-Popescu. I acquire, process, and analyze
+            computational spatial light interference microscopy (cSLIM) images, running Cellpose
+            segmentation over them for cell detection and morphological measurement across ongoing
+            lab experiments. I also assist with culturing stem cell derived neurons for a
+            high-density microelectrode array project and build its data acquisition and analysis
+            workflow.</p>
+          <p class="about__lead">Undergraduate researcher in the Illinois Scholars Undergraduate Research (ISUR) Program since
+            April 2026, developing a forearm EMG device that estimates hand pose.</p>
+          <p class="about__aside">Field research technician at Bayer, June to August 2025. I supported seed field trials and
+            completed two multi-day root digs, washing and imaging hundreds of root systems under a
+            standardized protocol.</p>
+        </div>
+      </div>
+
+      <div class="about__row">
+        <h3 class="about__label">Presentations</h3>
+        <div class="about__content">
+          <p class="about__lead">2026 UIUC Undergraduate Research Symposium: poster, "Structural Phenotyping of the Developing
+            Mouse Brain with Quantitative Phase Imaging," Cellular Neuroscience and Imaging Laboratory.</p>
+          <p class="about__aside">2025 UIUC Undergraduate Research Symposium: live demo of the Universum prosthetic actuator, Neurotech Club.</p>
         </div>
       </div>
 
@@ -187,17 +235,18 @@
         <h3 class="about__label">Coursework</h3>
         <div class="about__content">
           <ul class="about__list">
-            <li><span class="code">NE 431</span> Neural Tissue Engineering and Lab</li>
+            <li><span class="code">NE 430/431</span> Neural Tissue Engineering and Lab</li>
             <li><span class="code">NE 422</span> Neural Imaging</li>
             <li><span class="code">NE 420</span> Neural Interface Engineering <span class="about__when">Spring 2027</span></li>
             <li><span class="code">NE 412</span> Neural Signal Analysis</li>
-            <li><span class="code">NE 410</span> Neural Circuits and Systems</li>
+            <li><span class="code">NE/ECE 410</span> Neural Circuits and Systems</li>
             <li><span class="code">NE 330</span> Neuroscience for Engineers</li>
             <li><span class="code">CS 441</span> Applied Machine Learning</li>
             <li><span class="code">CS 418</span> Interactive Computer Graphics</li>
             <li><span class="code">CS 225</span> Data Structures and Algorithms</li>
             <li><span class="code">BIOE 430</span> Synthetic Biology</li>
             <li><span class="code">BIOE 205</span> Signals and Systems in Bioengineering</li>
+            <li><span class="code">CHEM 232</span> Organic Chemistry</li>
           </ul>
         </div>
       </div>
@@ -206,7 +255,15 @@
         <h3 class="about__label">Code</h3>
         <div class="about__content">
           <p>C++, Python, JavaScript, GLSL, MATLAB, Kotlin, HTML.</p>
-          <p class="about__aside">Git, NumPy, PyTorch, OpenCV, Linux.</p>
+          <p class="about__aside">PyTorch, scikit-learn, NumPy, MNE-Python, Nilearn, OpenCV, MediaPipe, Cellpose, Git, Linux.</p>
+        </div>
+      </div>
+
+      <div class="about__row">
+        <h3 class="about__label">Hardware</h3>
+        <div class="about__content">
+          <p>ADS1299 biopotential front end (the open-source HackEEG board, which I ordered as a PCB and
+            assembled by hand), surface EMG sensor modules, Arduino.</p>
         </div>
       </div>
 
@@ -232,8 +289,8 @@
         <h3 class="about__label">Leadership</h3>
         <div class="about__content">
           <p>New member educator for Alpha Zeta Delta of Chi Psi, spring 2026. I built and ran the
-            eight-week education program: curriculum, workshops, one-on-one mentoring, and the
-            scheduling and check-ins that held it together.</p>
+            eight-week education program, including its curriculum, workshops, one-on-one
+            mentoring, scheduling, and check-ins.</p>
         </div>
       </div>
     </div>
@@ -241,8 +298,8 @@
 
   <section id="contact" class="contact" aria-labelledby="contact-heading">
     <h2 id="contact-heading" class="section-heading">Contact</h2>
-    <p class="contact__lede">I am interested in work on neural interfaces, signal decoding, and the instrumentation
-        behind both. Email is the best way to reach me.</p>
+    <p class="contact__lede">After I graduate in May 2027, I want to work on brain-computer interfaces, especially
+        neural signal decoding and the instrumentation that supports it. Email is the best way to reach me.</p>
     <ul class="contact__list">
       <li><a href="mailto:berniedohrn1@gmail.com">berniedohrn1@gmail.com</a></li>
       <li><a href="https://github.com/BernieD04">GitHub</a></li>

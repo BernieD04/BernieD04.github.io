@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantitative Phase Imaging of the Developing Mouse Brain | Bernard Dohrn</title>
+<meta name="description" content="Acquiring, processing, and analyzing cSLIM images of embryonic mouse brain tissue, with a Cellpose segmentation pipeline for automated cell detection and morphological measurement.">
+
+<!-- Applied before first paint so a saved light theme never flashes dark. -->
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead" id="top">
+  <div class="masthead__inner">
+    <a class="masthead__name" href="index.html">Bernard Dohrn</a>
+    <nav class="masthead__nav" aria-label="Sections">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">Light</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="project">
+    <p class="project__back"><a href="index.html#work">All work</a></p>
+
+    <h1 class="project__title">Quantitative Phase Imaging of the Developing Mouse Brain</h1>
+
+    <p class="project__meta">
+        <span class="project__meta-item">Aug 2025 - Jul 2026</span>
+        <span class="project__meta-item">Cellular Neuroscience and Imaging Laboratory</span>
+        <span class="project__meta-item">Undergraduate research assistant, PI Dr. Catherine Best-Popescu</span>
+      </p>
+
+    <p class="project__lede">I acquired, processed, and analyzed computational spatial light interference microscopy
+      (cSLIM) images of embryonic mouse brain tissue without staining, and ran the lab's
+      deep-learning Cellpose segmentation pipeline over them for automated cell detection and
+      morphological measurement.</p>
+
+    <div class="prose">
+      <p>Standard histology fixes and stains tissue, usually with H&amp;E, before its structure can be
+        seen. That process is destructive and slow, and it can introduce artifacts. Quantitative
+        phase imaging instead measures the optical phase shift that light picks up passing
+        through a sample, which depends on the sample's refractive index and thickness. It can
+        therefore image cells and tissue architecture without labels.</p>
+
+      <p>Spatial light interference microscopy (SLIM) is a quantitative phase imaging method that uses
+        white-light illumination and has nanometer-scale path-length sensitivity across wide
+        fields of view.</p>
+
+      <h2>Research question</h2>
+
+      <p>Neurodevelopmental disorders can arise from genetic or environmental disruptions during
+        embryonic development, so the associated structural changes emerge before birth. The
+        project had three aims:</p>
+
+      <ul>
+        <li>Generate high-resolution quantitative phase maps of the mouse brain at embryonic
+          day 16.5.</li>
+        <li>Quantify phase-based parameters, including optical path length and dry mass
+          density, to establish a baseline of healthy cytoarchitecture.</li>
+        <li>Develop a scalable pipeline that can be extended to transgenic or environmentally
+          disrupted models.</li>
+      </ul>
+
+      <h2>Imaging and analysis</h2>
+
+      <p>I was involved in the imaging itself, working at the microscope to acquire the cSLIM images. I
+        analyzed those images and ran the lab's Cellpose segmentation pipeline for cell
+        detection and morphological measurement. From the phase images I derived metrics such
+        as mean free path and optical density across brain regions, to establish a baseline of
+        healthy tissue structure.</p>
+
+      <p>The workflow on the poster has three stages. The first is standardized histology. The second
+        is quantitative phase imaging and multiscale feature mapping, with cell and regional
+        measures that include dry mass, scattering, refractive index, mean free path,
+        anisotropy, phase fluctuation, and tissue coherency or disorder. The third is
+        morpholomics, which co-registers labels with the SLIM images, trains a model, clusters
+        the results, and maps the clusters onto the tissue.</p>
+
+      <h2>Poster presentation</h2>
+
+      <p>I presented the poster "Structural Phenotyping of the Developing Mouse Brain with Quantitative
+        Phase Imaging" at the 2026 UIUC Undergraduate Research Symposium, with Jorge Maldonado
+        and Catherine Best-Popescu as co-authors.</p>
+
+      <h2>Representative results</h2>
+
+      <p>The results on the poster come from healthy tissue and cover the imaging and feature-mapping
+        stage. They include a phase map of a brain section, six regions of interest from it at
+        higher magnification, and maps of mean free path and density.</p>
+
+      <figure class="narrow">
+        <a href="images/cslim-section-rois.jpg">
+          <img src="images/cslim-section-rois.jpg" width="1600" height="1580" loading="lazy" decoding="async"
+               alt="A SLIM phase map of an embryonic mouse brain section in a blue to red color scale, with lighter tissue textures against a saturated blue background. Six yellow rectangles of different sizes mark regions of interest. A color bar reads from negative 0.56 to 2.03, and a scale bar marks 1000 micrometers.">
+        </a>
+        <figcaption>SLIM phase map of a brain section. The yellow boxes mark the six regions of
+          interest.</figcaption>
+      </figure>
+
+      <figure>
+        <a href="images/cslim-roi-detail.jpg">
+          <img src="images/cslim-roi-detail.jpg" width="2048" height="547" loading="lazy" decoding="async"
+               alt="A wide, high-magnification phase image of one region of interest. Densely packed cells with red and yellow outlines fill the upper left, a band of more regular tissue runs across the center, and scattered cells sit against a blue background at the lower right. A scale bar marks 100 micrometers.">
+        </a>
+        <figcaption>One region of interest at higher magnification, where individual cells can be
+          distinguished.</figcaption>
+      </figure>
+
+      <figure class="narrow">
+        <a href="images/cslim-density.jpg">
+          <img src="images/cslim-density.jpg" width="1600" height="1600" loading="lazy" decoding="async"
+               alt="A density map of the same brain section in shades of dark and medium blue, with brain regions and their boundaries visible as differences in shade. A color bar reads from 0 to 1.66, and a scale bar marks 1000 micrometers.">
+        </a>
+        <figcaption>Density map of the same section.</figcaption>
+      </figure>
+
+      <h2>Future work</h2>
+
+      <p>The poster lists transgenic and environmentally disrupted models, including maternal immune
+        activation, as future work. It also proposes integrating SLIM with fluorescence imaging
+        and single-cell transcriptomics.</p>
+
+      <h2>References</h2>
+
+      <ul>
+        <li>Min, E., Kandel, M. E., Ko, C. J., Popescu, G., Jung, W., and Best-Popescu, C. (2016).
+          Label-free, multi-scale imaging of ex-vivo mouse brain using spatial light
+          interference microscopy. Scientific Reports, 6(1), 39667.</li>
+        <li>Park, Y. K., Depeursinge, C., and Popescu, G. (2018). Quantitative phase imaging in
+          biomedicine. Nature Photonics, 12(10), 578-589.</li>
+      </ul>
+    </div>
+
+    <p class="project__stack">cSLIM<span aria-hidden="true"> · </span>Quantitative phase imaging<span aria-hidden="true"> · </span>Cellpose<span aria-hidden="true"> · </span>Image segmentation<span aria-hidden="true"> · </span>Python</p>
+  </article>
+
+  <nav class="pager" aria-label="Other projects">
+        <a class="pager__link" href="software-rasterizer.html">
+          <span class="pager__dir">Newer project</span>
+          <span class="pager__title">Software Rasterizer in C++</span>
+        </a>
+        <a class="pager__link pager__link--older" href="eeg-fmri-reconstruction.html">
+          <span class="pager__dir">Older project</span>
+          <span class="pager__title">Cross-Modal Brain Signal Reconstruction</span>
+        </a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p>Champaign, Illinois</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

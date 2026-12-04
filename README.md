@@ -12,7 +12,9 @@ Static HTML, CSS, and one small script. No build step, no dependencies, no frame
 
     emg-hand-pose.html                 one page per project, newest first
     neuron-culture-mea.html
+    ne431-neural-culture.html
     software-rasterizer.html
+    cslim-imaging.html
     eeg-fmri-reconstruction.html
     motor-impairment-decoding.html
     openinteraction.html
@@ -50,7 +52,7 @@ Copy the closest existing page, then:
    neighbors, and update those neighbors to point back at it.
 3. Add an entry to the Work list in `index.html`, matching the shape of an existing one.
 
-The navigation is duplicated across all eight pages, which is the cost of having no build
+The navigation is duplicated across all ten pages, which is the cost of having no build
 step. A change to a nav link has to be made everywhere.
 
 ## Writing a project page

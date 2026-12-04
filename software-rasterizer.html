@@ -49,8 +49,8 @@
     <p class="project__lede">A rasterizer written from scratch in C++ that reproduces the core of the WebGL pipeline in software: it parses a scene description, fills triangles, and writes a PNG.</p>
 
     <div class="prose">
-      <p>A machine problem for CS 418 that rebuilds the core of the WebGL pipeline in software,
-        with no GPU involved.</p>
+      <p>This was a machine problem for CS 418. The program runs entirely in software, with no
+        GPU.</p>
 
       <h2>What the program does</h2>
 
@@ -63,8 +63,8 @@
       <h2>DDA and scanline</h2>
 
       <p>Triangle filling is built from one primitive. A DDA steps between two endpoints and
-        returns the points where a chosen coordinate crosses an integer. Run down the
-        triangle's edges, it gives the two endpoints of each scanline. Run again along each
+        returns the points where a chosen coordinate crosses an integer. Applied along the
+        triangle's edges, it gives the two endpoints of each scanline. Applied along each
         scanline, it gives the pixels.</p>
 
       <p>The DDA interpolates the whole vertex attribute vector rather than position alone, so
@@ -84,13 +84,13 @@
   </article>
 
   <nav class="pager" aria-label="Other projects">
-        <a class="pager__link" href="neuron-culture-mea.html">
+        <a class="pager__link" href="ne431-neural-culture.html">
           <span class="pager__dir">Newer project</span>
-          <span class="pager__title">Stem Cell Derived Neurons on an HD-MEA</span>
+          <span class="pager__title">Neurons and 3D Spheroids from Human Stem Cells</span>
         </a>
-        <a class="pager__link pager__link--older" href="eeg-fmri-reconstruction.html">
+        <a class="pager__link pager__link--older" href="cslim-imaging.html">
           <span class="pager__dir">Older project</span>
-          <span class="pager__title">Cross-Modal Brain Signal Reconstruction</span>
+          <span class="pager__title">Quantitative Phase Imaging of the Developing Mouse Brain</span>
         </a>
   </nav>
 </main>

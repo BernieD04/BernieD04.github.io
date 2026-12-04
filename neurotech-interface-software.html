@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EEG and EMG Neural Interface Software | Bernard Dohrn</title>
-<meta name="description" content="EMG and EEG decoding and actuator work on the Neurotech Club's neural-controlled assistive device, the project that became Second Chance Innovations.">
+<meta name="description" content="EMG and EEG decoding and actuator work on Universum, the Neurotech Club's neural-controlled assistive device, which later became the startup Second Chance Innovations.">
 
 <!-- Applied before first paint so a saved light theme never flashes dark. -->
 <script>
@@ -44,56 +44,52 @@
     <p class="project__meta">
         <span class="project__meta-item">Aug 2024 - May 2025</span>
         <span class="project__meta-item">Neurotech Club</span>
+        <span class="project__meta-item">Software team member</span>
       </p>
 
-    <p class="project__lede">A year on the Neurotech Club's neural-controlled assistive device, split between the EMG and EEG decoding and the actuator.</p>
+    <p class="project__lede">I spent a year on the software team for Universum, the Neurotech Club's neural-controlled
+      assistive device, working on the EMG and EEG decoding and on the actuator.</p>
 
     <div class="prose">
       <p>Someone with limited muscle strength often still produces the electrical command for a
-        movement. The muscle fires and the signal reaches the skin; what is missing is the
-        force at the end of it. A device that reads that signal and supplies the missing force
-        is a different proposition from one driven by a button, because the intent is already
-        in the body and only has to be recovered.</p>
+        movement. The muscle fires and the signal reaches the skin, but the resulting force is
+        too weak. A device can read that signal and supply the missing force, so the person
+        controls it with the same motor command they would use to move the limb.</p>
 
       <h2>What I worked on</h2>
 
-      <p>Two halves, at opposite ends of the same chain. On the software side I wrote the EEG and
-        EMG preprocessing and decoding pipelines and trained the PyTorch models that
-        classified the signals. On the hardware side I worked on the actuator, which is what
-        turns a decoded intent into force on the limb. The decoding answers what the person is
-        trying to do. The actuator is the part that does it.</p>
+      <p>On the software side, I wrote the EEG and EMG preprocessing and decoding pipelines and trained
+        the PyTorch models that classified the signals. On the hardware side, I worked on the
+        actuator stage, which converts a decoded intent into force on the limb. I gave a live
+        demo of the Universum prosthetic actuator at the 2025 UIUC Undergraduate Research
+        Symposium.</p>
 
-      <p>The scope was in flux for most of the year, so what the device was meant to cover kept
-        moving. The signal problem underneath it did not move: read intent off the body
-        reliably enough that a motor can act on it, on a person who is not in a lab.</p>
+      <p>The device's intended scope changed throughout most of the year. The signal processing goal
+        stayed the same: decoding intent reliably enough to drive a motor outside a lab
+        setting.</p>
 
-      <h2>Why cross-session validation was most of the work</h2>
+      <h2>Cross-session validation</h2>
 
-      <p>A substantial part of my time went to validating the pipelines across recording sessions
-        rather than within one. That is a less interesting job than training the models and it
-        matters more, because EEG and EMG recordings are not stable between sessions.
-        Electrodes go back on in slightly different places, skin impedance changes between one
-        day and the next, and the amplitude and spectrum of the signal move with them.</p>
+      <p>A substantial part of my time went to validating the pipelines across recording sessions as
+        well as within them, because EEG and EMG recordings are not stable between sessions.
+        Electrodes go back on in slightly different places, skin impedance changes from one day
+        to the next, and the amplitude and spectrum of the signal change with them.</p>
 
-      <p>A model trained and tested inside one session learns those session-specific properties along
-        with the thing it is supposed to classify, and scores well doing it. The same model
-        can then fail on a recording taken from the same person a week later. For an assistive
-        device that distinction is the whole question, since it has to work on the day it is
-        worn and not only on the day it was fitted. Checking that results held across sessions
-        is what separates a pipeline that works from one that looks like it works.</p>
+      <p>A model trained and tested within one session learns those session-specific properties along
+        with the target signal and can score well as a result. The same model can then fail on
+        a recording taken from the same person a week later. An assistive device has to work
+        across days, so within-session accuracy alone is not a sufficient test.</p>
 
-      <h2>What it became</h2>
+      <h2>After the club project</h2>
 
-      <p>The project continued after I left and is now a company, Second Chance Innovations, building
+      <p>The project continued after I left and became the startup Second Chance Innovations, building
         a powered upper-limb orthosis called the Rebo. It detects movement intent from EMG and
         supplies 10 to 15 pounds of lift assistance, aimed at people living with spinal cord
         injury and stroke. The narrowing to the upper limb, and the device settling into an
         orthosis that assists an arm rather than replacing one, happened after my time on
         it.</p>
 
-      <p>I was not part of that stage and the company's progress since is not mine to claim. What I
-        can say is that the signal problem I spent the year on is the one the device still
-        rests on.</p>
+      <p>I was not involved in that stage or in the company's work since.</p>
     </div>
 
     <p class="project__stack">PyTorch<span aria-hidden="true"> · </span>Signal preprocessing<span aria-hidden="true"> · </span>Neural decoding<span aria-hidden="true"> · </span>Actuator design</p>

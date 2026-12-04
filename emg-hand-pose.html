@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EMG Hand Pose Estimation | Bernard Dohrn</title>
-<meta name="description" content="Reading hand pose from forearm EMG. A webcam running hand tracking labels the EMG as it records, so the training data needs no manual annotation.">
+<meta name="description" content="A forearm EMG device that estimates hand pose. A webcam running hand tracking labels the EMG as it records, and the current model regresses continuous hand closure in real time.">
 
 <!-- Applied before first paint so a saved light theme never flashes dark. -->
 <script>
@@ -43,98 +43,96 @@
 
     <p class="project__meta">
         <span class="project__meta-item">Apr 2026 - present</span>
-        <span class="project__meta-item">ISUR Program</span>
+        <span class="project__meta-item">Illinois Scholars Undergraduate Research (ISUR) Program</span>
         <span class="project__status"><span class="entry__status-mark" aria-hidden="true"></span>Active</span>
       </p>
 
-    <p class="project__lede">A device that reads hand pose from forearm EMG, aimed at prosthetic control and brain-computer
-      interfaces. I am designing the analog front end myself.</p>
+    <p class="project__lede">A forearm EMG device that estimates hand pose, aimed at prosthetic control and brain-computer
+      interfaces. A webcam running hand tracking labels the EMG as it records, and the current
+      model regresses continuous hand closure in real time.</p>
 
     <div class="prose">
       <p>Surface EMG from the forearm carries the drive going to the hand, mixed with noise, crosstalk
         from neighboring muscles, and the summed contribution of every motor unit firing at
-        once. Extracting hand pose from it is a separation problem before it is a machine
-        learning one.</p>
+        once. Extracting hand pose from this mixture involves source separation as well as
+        machine learning.</p>
 
-      <h2>Labeled data without labeling it</h2>
+      <h2>Automatic labeling with hand tracking</h2>
 
       <p>Regressing hand pose from EMG needs a ground-truth pose for every EMG sample, and annotating
         that by hand does not scale to a useful dataset. The rig therefore records both at
         once: EMG from electrodes on the forearm, and MediaPipe hand landmarks from a webcam
-        pointed at the same hand. The camera labels the EMG, and a session produces paired
-        data requiring no manual annotation.</p>
+        pointed at the same hand. Each session produces paired data without manual
+        annotation.</p>
 
       <figure>
         <a href="images/emg-data-collection.jpg">
           <img src="images/emg-data-collection.jpg" width="1600" height="1197" loading="lazy" decoding="async"
                alt="A monitor showing the data collection app. A person sits in front of a webcam with adhesive EMG electrodes and trailing wires taped to their forearm, holding one hand up to the camera. MediaPipe hand landmarks are drawn over that hand as red dots joined by white lines. A progress bar across the top reads 1.2 percent, and a second person stands beside them.">
         </a>
-        <figcaption>A recording session in progress. The electrodes on the forearm and the
-          landmarks on the hand are captured in the same frame of time, which is what makes
-          the pairing work.</figcaption>
+        <figcaption>A recording session in progress. The EMG and the hand landmarks are recorded
+          at the same time, which allows each EMG sample to be paired with a pose.</figcaption>
       </figure>
 
       <p>Each session opens with a calibration: hold the hand fully open, then close it into a fist.
         That fixes the two ends of the curl range for the person and for that day's electrode
-        placement. One run came out at 12.0 degrees open and 151.4 degrees closed. Fixing the
-        endpoints per session matters because the raw angle drifts with electrode placement,
-        and a model trained on it would learn the placement rather than the gesture. After
+        placement. One run came out at 12.0 degrees open and 151.4 degrees closed. The
+        endpoints are set per session because the raw angle drifts with electrode placement. After
         calibration the instruction is to move the hand naturally while both streams record.</p>
 
-      <p>From there the pipeline runs collection, feature extraction, regression training, and a live
-        mode that runs the trained model against the incoming signal.</p>
+      <p>The pipeline consists of collection, feature extraction, regression training, and a live
+        mode that runs the trained model on the incoming signal.</p>
 
-      <h2>Features, and what replaces them</h2>
+      <h2>Feature extraction and motor unit decomposition</h2>
 
       <p>The current implementation extracts time-domain features from the EMG and regresses a single
-        continuous value from them: how open or closed the fist is. The calibration endpoints
-        are what that value is measured against, which is what lets it mean the same thing
-        from one session to the next. A single scalar is a narrow version of hand pose, and it
-        is enough for a system that runs end to end.</p>
+        continuous value from them: how open or closed the hand is. That value is measured
+        against the calibration endpoints, so it is comparable across sessions. In live mode the
+        model outputs this value in real time. On held-out data from within a single session it
+        reached R² = 0.84. A single scalar captures only part of hand pose, but it was sufficient
+        to build a system that runs end to end.</p>
 
       <p>I am now implementing convolutive ICA for motor unit decomposition, which is a substantially
         harder problem. Each electrode sees a convolutive mixture: many motor units firing at
         once, each one reaching the skin delayed and filtered differently by the tissue in
         between. Decomposing that mixture into individual motor unit spike trains gives a more
-        direct measure of the neural command than any envelope of the bulk signal. It is
-        considerably harder than feature extraction, and it is not yet finished.</p>
+        direct measure of the neural command than any envelope of the bulk signal. This work
+        is not yet finished.</p>
 
-      <h2>Analog front end</h2>
+      <h2>Acquisition hardware</h2>
 
-      <p>The rig today is four BioAmp Candy sensors into an Arduino Uno R4 Minima. Each sensor applies
+      <p>The first prototype is four BioAmp Candy sensors into an Arduino Uno R4 Minima. Each sensor applies
         a fixed gain of 2420 and an analog bandpass of 72 to 720 Hz, which covers the bulk of
         surface EMG power. The setup records reliably and supports the collection sessions
-        above, but it limits how far the project can go, and the limit is in the sampling.</p>
+        above, but its sampling limits how far the project can go.</p>
 
       <p>The R4 has a single ADC behind a multiplexer, so the four channels are read in turn rather
         than together. That carries two costs: each channel is captured at a slightly
         different instant, and the per-channel sample rate is the converter's total rate
         divided by four.</p>
 
-      <p>Neither cost is significant for envelope features. Both are significant for convolutive ICA.
-        Separating motor units depends on the delays between electrodes as a potential
-        propagates along the muscle fiber, and a staggered sample clock corrupts exactly those
-        delays. Timing that the acquisition never captured cannot be recovered downstream,
-        regardless of how good the decomposition is.</p>
+      <p>Neither cost is significant for envelope features, but both are significant for convolutive
+        ICA. Separating motor units depends on the delays between electrodes as a potential
+        propagates along the muscle fiber. A staggered sample clock corrupts those delays, and
+        later processing cannot recover them.</p>
 
-      <p>The next step, and what I am designing now, is a custom board built for parallel channel
-        sampling with every channel on a shared clock. The amplification has to remain
-        low-noise enough to meet the acquisition requirements at the same time, and most of
-        the current component selection is a trade-off between the two.</p>
+      <p>For the second prototype I assembled the open-source HackEEG board, which is built around
+        the ADS1299 biopotential front end. I ordered the PCB and assembled it by hand. The
+        ADS1299 samples all of its channels simultaneously on a shared clock, so the delays
+        between electrodes are preserved. The board is now in testing.</p>
 
       <h2>What I would do differently</h2>
 
-      <p>The order. The collection rig and the feature pipeline came first, and the acquisition
-        hardware was picked to get those working rather than to support where the project was
-        headed. A multiplexed ADC is adequate for everything built so far and wrong for the
-        thing the project is actually for, so the board is being designed now, after the
-        software that depends on it. Checking the sampling constraint against motor unit
-        decomposition at the start would have put the front end first instead of leaving it to
-        be retrofitted under a working system.</p>
+      <p>I would change the order of the work. The collection rig and the feature pipeline came first,
+        and the acquisition hardware was chosen to get those working. A multiplexed ADC is adequate
+        for everything built so far but not for motor unit decomposition, so the second prototype
+        came after the software that depends on it. Checking the sampling requirements for
+        decomposition at the start would have led to simultaneous sampling from the first
+        prototype.</p>
 
     </div>
 
-    <p class="project__stack">Python<span aria-hidden="true"> · </span>MediaPipe<span aria-hidden="true"> · </span>Arduino<span aria-hidden="true"> · </span>Signal processing<span aria-hidden="true"> · </span>Analog circuit design</p>
+    <p class="project__stack">Python<span aria-hidden="true"> · </span>MediaPipe<span aria-hidden="true"> · </span>Arduino<span aria-hidden="true"> · </span>ADS1299<span aria-hidden="true"> · </span>Signal processing</p>
   </article>
 
   <nav class="pager" aria-label="Other projects">
